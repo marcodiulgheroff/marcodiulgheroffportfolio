@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Fotografico</title>
+    <style>
+        /* --- STILE GENERALE (Tema Scuro) --- */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-secondary: #b3b3b3;
+            --accent-bn: #a8a8a8; /* Grigio per B/N */
+            --accent-color: #00d9ff; /* Azzurro neon per Colori (opzionale) */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; padding: 0; }
+
+        /* --- HEADER & INTRODUZIONE --- */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #000000, var(--bg-color));
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* --- NAVIGAZIONE RAPIDA --- */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .nav-links a {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* --- SEZIONI FOTO --- */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px; /* Altezza fissa per uniformità */
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Specifiche per sezioni B/N e Colori */
+        #black-white .section-title, 
+        #color .section-title {
+            border-color: var(--accent-bn);
+        }
+
+        #black-white .photo-caption::after { content: "Bianco & Nero"; color: var(--accent-bn); font-weight:bold;}
+        
+        #color .section-title {
+            border-color: var(--accent-color);
+        }
+        
+        #color .photo-caption::after { content: "Colori"; color: var(--accent-color); font-weight:bold;}
+
+        /* --- CONTATTI --- */
+        .contact-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: 2px solid var(--text-main);
+            border-radius: 50px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+            margin-top: 60px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nav-links { flex-direction: column; gap: 15px; }
+            .nav-links a { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Tuo Nome Cognome</h1>
+        <p class="subtitle">Fotografo | Visual Storyteller</p>
+        
+        <!-- Link rapidi -->
+        <nav class="nav-links">
+            <a href="#black-white">Bianco & Nero</a>
+            <a href="#color">Colori</a>
+            <a href="#contact">Contatti</a>
+        </nav>
+    </header>
+
+    <!-- SEZIONE BIANCO E NERO -->
+    <section id="black-white">
+        <h2 class="section-title">Bianco & Nero</h2>
+        <div class="gallery-grid">
+            <!-- Inserisci qui le tue foto. Sostituisci 'https://...' con i tuoi link o file locali se hostati su GitHub Pages -->
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Foto B/N 1">
+                <div class="photo-caption">Città Notte</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1517402306293-d7568e1abded?auto=format&fit=crop&w=500&q=80" alt="Foto B/N 2">
+                <div class="photo-caption">Contrasti</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&w=500&q=80" alt="Foto B/N 3">
+                <div class="photo-caption">Emozioni</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1462396895517-4f6efeb10c2e?auto=format&fit=crop&w=500&q=80" alt="Foto B/N 4">
+                <div class="photo-caption">Silhouette</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE COLORI -->
+    <section id="color">
+        <h2 class="section-title">Colori</h2>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=500&q=80" alt="Foto Colori 1">
+                <div class="photo-caption">Paisaggi</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=500&q=80" alt="Foto Colori 2">
+                <div class="photo-caption">Vetrine</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Foto Colori 3">
+                <div class="photo-caption">Abstratto</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE CONTATTI -->
+    <section id="contact">
+        <h2 class="section-title">Contatti</h2>
+        <div class="contact-container">
+            <p>Siamo aperti a collaborazioni, mostre e progetti speciali.</p>
+            
+            <div class="contact-links">
+                <!-- Sostituisci i link con i tuoi -->
+                <a href="mailto:tuemail@esempio.com" class="btn">Email</a>
+                <a href="#" class="btn">Instagram</a>
+                <a href="#" class="btn">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Tuo Nome Cognome. Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>
